@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/styles/login.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Вход в Wordle</h2>
+
+    <div th:if="${param.error}" class="error-message">
+        Неправельний логін чи пароль.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <div>
+            <label for="username">Логін:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="remember-me-container" style="text-align: left; margin-top: 10px;">
+            <input type="checkbox" id="remember-me" name="remember-me">
+            <label for="remember-me">Запам'ятати мене</label>
+        </div>
+
+        <button type="submit">Увійти</button>
+    </form>
+
+    <p>Немає акаунта? <a th:href="@{/register}">Зареєструватися</a></p>
+</div>
+</body>
+</html>

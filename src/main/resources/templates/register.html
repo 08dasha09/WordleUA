@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/styles/register.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Реєстрація нового акаунта</h2>
+
+    <div th:if="${error}" class="error-message">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form th:action="@{/register}" method="post">
+        <div>
+            <label for="username">Логін:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="register-button">Зареєструватися</button>
+    </form>
+
+    <p>Вже є акаунт? <a th:href="@{/login}">Увійти</a></p>
+</div>
+</body>
+</html>
